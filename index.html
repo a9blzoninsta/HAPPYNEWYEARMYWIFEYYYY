@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2025: My Universe ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #050002; color: white; font-family: 'Poppins', sans-serif; }
+        .romantic-font { font-family: 'Dancing Script', cursive; }
+        .royal-font { font-family: 'Great Vibes', cursive; }
+
+        /* Scene Management */
+        .scene {
+            position: absolute; width: 100%; height: 100%;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: transform 1.2s cubic-bezier(0.7, 0, 0.2, 1), filter 1.2s ease;
+            filter: blur(0px); z-index: 10; padding: 20px;
+        }
+
+        /* Motion Blur Effect during Transition */
+        .moving { filter: blur(15px) !important; scale: 0.9; }
+
+        /* Directions */
+        .off-right { transform: translateX(100%); }
+        .off-left { transform: translateX(-100%); }
+        .off-up { transform: translateY(-100%); }
+        .off-down { transform: translateY(100%); }
+        .active { transform: translate(0, 0); z-index: 20; }
+
+        .glass-card { 
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255,183,197,0.2); padding: 35px; 
+            border-radius: 40px; width: 90%; max-width: 450px; text-align: center; 
+            box-shadow: 0 15px 40px rgba(255,0,127,0.2); 
+        }
+
+        .nav-btn { background: #ff007f; color: white; padding: 15px 40px; border-radius: 50px; font-weight: bold; margin-top: 30px; box-shadow: 0 0 20px #ff007f; }
+
+        /* Heart Interaction */
+        #heart-btn { font-size: 110px; cursor: pointer; filter: drop-shadow(0 0 30px #ff007f); }
+        .progress-bar { width: 220px; height: 12px; background: #222; border-radius: 10px; margin: 25px 0; overflow: hidden; border: 1px solid #ff007f; }
+        #fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff007f, #ffd700); }
+
+        /* EXPLOSION & RAIN */
+        .firework { position: absolute; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 1000; }
+        .rain-emoji { position: absolute; pointer-events: none; z-index: 999; animation: fast-fall 2.5s linear forwards; }
+        
+        @keyframes fast-fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        .bg-name { position: absolute; color: #ff007f; opacity: 0.12; font-family: 'Dancing Script', cursive; pointer-events: none; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="s1" class="scene active">
+        <h1 class="royal-font text-6xl text-pink-400 mb-6">Hello  MERI CUTU KUCHUPUCHU BAYKO </h1>
+        <div class="glass-card">
+            <p class="romantic-font text-3xl mb-4 text-pink-300">My Queen Siya Anurag Narute,</p>
+            <p>Ready to enter a new year of our love journey?</p>
+            <button class="nav-btn" onclick="goTo('s1', 's2', 'off-right')">ROGER ROGER !! (Slide Right) ➡️</button>
+        </div>
+    </div>
+
+    <div id="s2" class="scene off-right">
+        <h1 class="romantic-font text-5xl text-pink-500 mb-6">First, a Promise...</h1>
+        <div class="glass-card">
+            <p>I am So sorry ki aapko meri wajah se iss saal jo bhi problems huwe i really sorry </p>
+            <p class="mt-4 italic">Par me aapka baccha hu , toh hehehehehehe XD ... Aur haa me aapko meri jindagi me kabhi chorke nahi jaane wala !!!</p>
+            <button class="nav-btn" onclick="goTo('s2', 's3', 'off-down')">THEEKE MELA BACCHA (Slide Down) ⬇️</button>
+        </div>
+    </div>
+
+    <div id="s3" class="scene off-down">
+        <h1 class="royal-font text-6xl text-yellow-400 mb-6">30.04.2024</h1>
+        <div class="glass-card">
+            <p class="text-2xl font-bold text-pink-400 mb-4">The Day I Won Life</p>
+            <p>This date ... Luckiest date of my enitre life ... even though it's not accurate ... still it's our aniversary </p>
+            <button class="nav-btn" onclick="goTo('s3', 's4', 'off-left')">UAHHAHAAHAHAH (Slide Left) ⬅️</button>
+        </div>
+    </div>
+
+    <div id="s4" class="scene off-left">
+        <h1 class="royal-font text-5xl mb-6">The New Beggining...</h1>
+        <div id="heart-btn">💖</div>
+        <div class="progress-bar"><div id="fill"></div></div>
+        <p id="instruction" class="text-pink-300 font-bold tracking-widest animate-pulse">HOLD FOR THE BLAST 💥</p>
+        <h2 id="final-wish" class="hidden text-4xl font-bold mt-4 text-pink-500 romantic-font">HAPPY NEW YEAR MAALKIN JI! 🥂💍</h2>
+    </div>
+
+    <script>
+        // Background Floating Names (Denser)
+        const nicks = ["Sorry na Maalkin ji", "Sorry na Bayko", "Siya ❤️", "My Queen", "Boss", "3004", "Mrs. Anurag"];
+        setInterval(() => {
+            const div = document.createElement('div');
+            div.className = 'bg-name';
+            div.innerText = nicks[Math.floor(Math.random() * nicks.length)];
+            div.style.left = Math.random() * 90 + "vw";
+            div.style.top = Math.random() * 100 + "vh";
+            div.style.fontSize = Math.random() * 20 + 15 + "px";
+            document.body.appendChild(div);
+            setTimeout(() => div.remove(), 8000);
+        }, 500);
+
+        // Multi-Directional Transition Logic with Motion Blur
+        function goTo(currentId, nextId, directionClass) {
+            const current = document.getElementById(currentId);
+            const next = document.getElementById(nextId);
+
+            // Apply Motion Blur and Speed
+            current.classList.add('moving');
+            next.classList.add('moving');
+
+            // Move current page out
+            if(directionClass === 'off-right') current.style.transform = "translateX(-100%)";
+            if(directionClass === 'off-down') current.style.transform = "translateY(-100%)";
+            if(directionClass === 'off-left') current.style.transform = "translateX(100%)";
+
+            // Bring next page in
+            next.classList.remove('off-right', 'off-left', 'off-up', 'off-down');
+            next.classList.add('active');
+
+            setTimeout(() => {
+                current.classList.remove('active', 'moving');
+                next.classList.remove('moving');
+            }, 1200);
+        }
+
+        // HEAVY BLAST & DENSE RAIN LOGIC
+        const heart = document.getElementById('heart-btn');
+        const fill = document.getElementById('fill');
+        let prog = 0;
+        let timer;
+
+        function startHold() {
+            timer = setInterval(() => {
+                if (prog < 100) {
+                    prog += 1.5;
+                    fill.style.width = prog + "%";
+                } else {
+                    clearInterval(timer);
+                    triggerMegaBlast();
+                }
+            }, 50);
+        }
+
+        function triggerMegaBlast() {
+            document.getElementById('instruction').classList.add('hidden');
+            document.getElementById('final-wish').classList.remove('hidden');
+            heart.innerText = "💍";
+            
+            // 1. DENSE FIREWORKS
+            for(let i=0; i<60; i++) {
+                setTimeout(createDenseFirework, i * 100);
+            }
+
+            // 2. DENSE EMOJI RAIN (High Speed)
+            const rainInterval = setInterval(createHeavyRain, 50);
+            
+            // Stop rain and redirect after longer time
+            setTimeout(() => {
+                clearInterval(rainInterval);
+                window.location.href = "https://www.instagram.com/p/DSt3QkzjI7W/?igsh=djQ3dTg1MHFveG5v";
+            }, 12000); // 12 Seconds long celebration
+        }
+
+        function createDenseFirework() {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            const colors = ['#ff007f', '#ffd700', '#00e5ff', '#ffffff', '#ff69b4', '#ff3131'];
+            
+            for(let i=0; i<25; i++) {
+                const f = document.createElement('div');
+                f.className = 'firework';
+                f.style.left = x + 'px';
+                f.style.top = y + 'px';
+                f.style.background = colors[Math.floor(Math.random() * colors.length)];
+                f.style.boxShadow = `0 0 30px ${f.style.background}`;
+                
+                const angle = Math.random() * Math.PI * 2;
+                const dist = Math.random() * 250 + 50;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist;
+                
+                f.style.transition = "all 1s cubic-bezier(0.1, 0.5, 0.3, 1)";
+                document.body.appendChild(f);
+                
+                setTimeout(() => {
+                    f.style.transform = `translate(${tx}px, ${ty}px) scale(0)`;
+                    f.style.opacity = '0';
+                }, 10);
+                setTimeout(() => f.remove(), 1200);
+            }
+        }
+
+        function createHeavyRain() {
+            const r = document.createElement('div');
+            r.className = 'rain-emoji';
+            const items = ["🌸", "💍", "❤️", "🥂", "💋", "✨", "👑", "💖"];
+            r.innerText = items[Math.floor(Math.random() * items.length)];
+            r.style.left = Math.random() * 100 + 'vw';
+            r.style.fontSize = Math.random() * 25 + 20 + "px";
+            document.body.appendChild(r);
+            setTimeout(() => r.remove(), 3000);
+        }
+
+        heart.addEventListener('mousedown', startHold);
+        heart.addEventListener('touchstart', (e) => { e.preventDefault(); startHold(); });
+        heart.addEventListener('mouseup', () => { clearInterval(timer); if(prog<100){prog=0; fill.style.width="0%";} });
+        heart.addEventListener('touchend', () => { clearInterval(timer); if(prog<100){prog=0; fill.style.width="0%";} });
+    </script>
+</body>
+</html>
